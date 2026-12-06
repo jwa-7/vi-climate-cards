@@ -132,6 +132,7 @@ resource of type `module`. Or build it yourself (see below).
 npm install
 npm run check      # type check, lint, tests, build
 npm run build      # dist/vi-climate-cards.js
+npm run build:gzip  # dist/vi-climate-cards.js and .js.gz
 ```
 
 Render the test page with headless Chrome (scenarios `m=heat|dhw|byp|mixed|idle`,
