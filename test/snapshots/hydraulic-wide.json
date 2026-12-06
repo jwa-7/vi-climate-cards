@@ -25,6 +25,14 @@
    "n": "Leistungsaufnahme"
   },
   {
+   "k": "supply_pressure",
+   "x": 65.823,
+   "y": 17.532,
+   "i": "",
+   "c": "",
+   "n": "Vorlaufdruck"
+  },
+  {
    "k": "volumetric_flow",
    "x": 65.823,
    "y": 25,
