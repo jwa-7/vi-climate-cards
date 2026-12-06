@@ -17,6 +17,13 @@ export const HYDRAULIC_SLOTS: Slot[] = [
   C.state,
   C.compressor,
   C.primary_supply,
+  C.outside_temp,
+  {
+    key: "current_power_consumption",
+    label: P.current_power_consumption,
+    domain: "sensor",
+    feature: "heating.power.consumption.current",
+  },
   fanSlot("fan", 0),
   fanSlot("fan_2", 1),
   C.secondary_supply,

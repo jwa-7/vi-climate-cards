@@ -43,10 +43,17 @@
  ],
  "values": [
   {
-   "k": "primary_supply",
+   "k": "outside_temp",
    "x": 73,
    "y": 10.979,
-   "n": "Primärkreis",
+   "n": "Außentemperatur",
+   "c": "sm st"
+  },
+  {
+   "k": "primary_supply",
+   "x": 73,
+   "y": 13.947,
+   "n": "Lufteintrittstemperatur",
    "c": "sm st"
   },
   {

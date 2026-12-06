@@ -112,6 +112,8 @@ function wide() {
     coil("rf", defs, ...COIL),
     fanbox(CCX, FAN1_Y, "fan_1", 72),
     fanbox(CCX, FAN2_Y, "fan_2", 72),
+    heater(CCX + 58, FAN1_Y + 4, "fan_ring_heater"),
+    heater(CCX + 58, FAN2_Y + 4, "fan_ring_heater"),
     tap("inverter_power", box("rf", defs, "inv", ...INV)),
     wireDown(IX, INV[1] + INV[3], COMP[0], ROW1), // out at the bottom, into the compressor side
     box("rf", defs, "cond", ...COND),
@@ -168,7 +170,7 @@ function wide() {
     ["secondary_supply", SEC_X, VL_Y, "", "", D.supply],
   ];
   const values: ValueSpec[] = [
-    ["primary_supply", OUT_X, div(FAN1_Y + FAN2_Y, 2), D.primaryCircuit, "sm"], // on the Verdampfer row
+    ["primary_supply", OUT_X, div(FAN1_Y + FAN2_Y, 2), D.primaryCircuit, "sm lrot"], // on the Verdampfer row
     ["inverter_power", IX, INV_Y, D.inverter, "big"],
     ["compressor_speed", MX, ROW1, D.compressor, "big dk"],
     // Öl on the Heißgas row, Motor below as a pair (PAIR).
@@ -258,6 +260,8 @@ function narrow() {
     `<rect class='cab' x='${ox + 8}' y='${oy + 8}' width='${ow - 16}' height='${oh - 16}' rx='8'/>`,
     fanbox(165, FAN_Y, "fan_1"),
     fanbox(235, FAN_Y, "fan_2"),
+    heater(223, FAN_Y + 4, "fan_ring_heater"),
+    heater(293, FAN_Y + 4, "fan_ring_heater"),
     tap("inverter_power", box("rfn", defs, "inv", ...INV)),
     wire(INV[0] + INV[2], COMP[0], INV[1] + div(INV[3], 2)),
     coil("rfn", defs, ...COIL),

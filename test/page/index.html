@@ -26,7 +26,7 @@ const since=new Date(Date.now()-95*60000).toISOString();
 const S=(state,unit)=>({state:String(state),last_changed:since,attributes:{unit_of_measurement:unit}});
 const flow=m==='idle'?0:1330;
 const states={
- 'sensor.pri':S(12.9,'°C'),'sensor.comp':S(m==='idle'?0:19.8,'rps'),'binary_sensor.comp':S(m==='idle'?'off':'on'),
+ 'sensor.pri':S(12.9,'°C'),'sensor.comp':S(m==='idle'?0:19.8,'rps'),'sensor.power':S(m==='idle'?0.4:1.69,'kW'),'binary_sensor.comp':S(m==='idle'?'off':'on'),
  'sensor.fan':S(m==='idle'||m==='byp'?0:55,'%'),'sensor.sec':S(36.5,'°C'),'sensor.flow':S(flow,'L/h'),'sensor.ret':S(33.6,'°C'),
  'sensor.gen':S(36.2,'°C'),'sensor.ipump':S(m==='idle'?0:45,'%'),'sensor.valve':S(valve),'binary_sensor.defrost':S(m==='byp'?'on':'off'),
  'sensor.hk':S(33.9,'°C'),'sensor.noise':S('Leicht reduziert'),'sensor.heat':S(m==='mixed'?'stage_1':'off'),'binary_sensor.hkp':S('on'),'sensor.buf':S(34.1,'°C'),'sensor.dhw':S(51.3,'°C')};
@@ -40,14 +40,14 @@ Object.assign(states,{
  'sensor.evl':S(3.2,'°C'),'sensor.sh':S(2.2,'K'),'sensor.suct':S(18.9,'°C'),'sensor.sucp':S(4.89,'bar'),
  'sensor.hot':S(56.5,'°C'),'sensor.oil':S(53,'°C'),'sensor.mot':S(21.8,'°C'),
  'sensor.cond':S(30.9,'°C'),'sensor.eco':S(21,'°C'),'sensor.out':S(9.2,'°C'),'sensor.v1':S(run?99:0,'%'),'sensor.v2':S(run?14:0,'%'),'sensor.invp':S(run?1240:0,'W'),'sensor.invc':S(run?5.6:0,'A'),'sensor.invt':S(38,'°C'),
- 'binary_sensor.circ':S('on'),'binary_sensor.crank':S(m==='idle'?'on':'off'),'binary_sensor.base':S(m==='byp'?'on':'off')});
+ 'binary_sensor.circ':S('on'),'binary_sensor.crank':S(m==='idle'?'on':'off'),'binary_sensor.base':S(m==='byp'?'on':'off'),'binary_sensor.fanring':S(m!=='idle'?'on':'off')});
 const card=document.createElement(rf?'vi-refrigerant-card':'vi-hydraulic-card');
 if(rf) card.setConfig({entities:{primary_supply:'sensor.pri',fan_1:'sensor.lf1',fan_2:'sensor.lf2',
- evaporator_liquid:'sensor.evl',superheat:'sensor.sh',suction_temp:'sensor.suct',suction_pressure:'sensor.sucp',
+ evaporator_liquid:'sensor.evl',superheat:'sensor.sh',suction_temp:'sensor.suct',suction_pressure:'sensor.sucp',fan_ring_heater:'binary_sensor.fanring',
  hot_gas:'sensor.hot',compressor_speed:'sensor.comp',compressor:'binary_sensor.comp',oil_temp:'sensor.oil',motor_temp:'sensor.mot',
  crankcase_heater:'binary_sensor.crank',base_heater:'binary_sensor.base',condenser_liquid:'sensor.cond',economizer_liquid:'sensor.eco',
  secondary_supply:'sensor.sec',return:'sensor.ret',volumetric_flow:'sensor.flow',defrost:'binary_sensor.defrost',outside_temp:'sensor.out',valve_1:'sensor.v1',valve_2:'sensor.v2',inverter_power:'sensor.invp',inverter_current:'sensor.invc',inverter_temp:'sensor.invt',internal_pump:'sensor.ipump'}});
-else card.setConfig({entities:{primary_supply:'sensor.pri',compressor_speed:'sensor.comp',compressor:'binary_sensor.comp',fan:'sensor.lf1',fan_2:'sensor.lf2',secondary_supply:'sensor.sec',volumetric_flow:'sensor.flow',return:'sensor.ret',generator_supply:'sensor.gen',internal_pump:'sensor.ipump',valve:'sensor.valve',defrost:'binary_sensor.defrost',circuit_supply:'sensor.hk',circuit_pump:'binary_sensor.hkp',buffer:'sensor.buf',dhw:'sensor.dhw',outside_temp:'sensor.out',circulation_pump:'binary_sensor.circ',water_heater:'sensor.dhw',climate:'sensor.hk',noise_reduction:'sensor.noise',heater:'sensor.heat'}});
+else card.setConfig({entities:{primary_supply:'sensor.pri',compressor_speed:'sensor.comp',compressor:'binary_sensor.comp',fan:'sensor.lf1',fan_2:'sensor.lf2',secondary_supply:'sensor.sec',volumetric_flow:'sensor.flow',return:'sensor.ret',generator_supply:'sensor.gen',internal_pump:'sensor.ipump',valve:'sensor.valve',defrost:'binary_sensor.defrost',circuit_supply:'sensor.hk',circuit_pump:'binary_sensor.hkp',buffer:'sensor.buf',dhw:'sensor.dhw',outside_temp:'sensor.out',current_power_consumption:'sensor.power',circulation_pump:'binary_sensor.circ',water_heater:'sensor.dhw',climate:'sensor.hk',noise_reduction:'sensor.noise',heater:'sensor.heat'}});
 // st=1: status header with a stubbed render_template subscription.
 if(q.get('st')){
  const st={heat:['Heizen','aktiv','Seit 1 Std. · 4,8 kW · heute COP 4,7'],dhw:['Warmwasser','aktiv','Seit 12 Min. · 6,1 kW · heute COP 4,7'],

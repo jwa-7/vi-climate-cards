@@ -20,6 +20,12 @@ export const REFRIGERANT_SLOTS: Slot[] = [
     domain: "binary_sensor",
     feature: "heating.evaporators.0.heater.base.active",
   },
+  {
+    key: "fan_ring_heater",
+    label: P.fan_ring_heater,
+    domain: "binary_sensor",
+    feature: "heating.heater.fanRing.active",
+  },
   sensor("suction_temp", P.suction_temp, "heating.compressors.0.sensors.temperature.inlet"),
   sensor("suction_pressure", P.suction_pressure, "heating.compressors.0.sensors.pressure.inlet"),
   sensor("compressor_speed", P.compressor_speed, "heating.compressors.0.speed.current"),

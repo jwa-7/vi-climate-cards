@@ -20,7 +20,7 @@
 <rect x='414' y='229' width='70' height='30' rx='6'/>
 </clipPath>
 <clipPath id='vi-wide-c-buf'>
-<rect x='624' y='350' width='104' height='214' rx='26'/>
+<rect x='640' y='350' width='104' height='214' rx='26'/>
 </clipPath>
 <clipPath id='vi-wide-c-dhw'>
 <rect x='468' y='350' width='104' height='214' rx='26'/>
@@ -90,12 +90,12 @@
 </g>
 <g class='tap' data-k='buffer'>
 <g>
-<rect class='devd' x='634' y='558' width='84' height='16' rx='3'/>
-<rect class='dev' x='624' y='350' width='104' height='214' rx='26'/>
+<rect class='devd' x='650' y='558' width='84' height='16' rx='3'/>
+<rect class='dev' x='640' y='350' width='104' height='214' rx='26'/>
 <g clip-path='url(#vi-wide-c-buf)'>
-<rect class='shade' x='698.88' y='350' width='29.12' height='214'/>
+<rect class='shade' x='714.88' y='350' width='29.12' height='214'/>
 </g>
-<rect class='devl' x='624' y='350' width='104' height='214' rx='26'/>
+<rect class='devl' x='640' y='350' width='104' height='214' rx='26'/>
 </g>
 </g>
 <g class='tap' data-k='water_heater'>
@@ -110,42 +110,46 @@
 </g>
 <g class='tap' data-k='climate'>
 <g class='rad'>
-<rect x='626' y='52' width='8' height='48' rx='4'/>
-<rect x='639' y='52' width='8' height='48' rx='4'/>
-<rect x='652' y='52' width='8' height='48' rx='4'/>
-<rect x='665' y='52' width='8' height='48' rx='4'/>
-<rect x='678' y='52' width='8' height='48' rx='4'/>
-<rect x='691' y='52' width='8' height='48' rx='4'/>
-<rect x='704' y='52' width='8' height='48' rx='4'/>
-<rect x='717' y='52' width='8' height='48' rx='4'/>
-<rect x='626' y='58' width='99' height='5' rx='2.5'/>
-<rect x='626' y='89' width='99' height='5' rx='2.5'/>
+<rect x='642' y='52' width='8' height='48' rx='4'/>
+<rect x='655' y='52' width='8' height='48' rx='4'/>
+<rect x='668' y='52' width='8' height='48' rx='4'/>
+<rect x='681' y='52' width='8' height='48' rx='4'/>
+<rect x='694' y='52' width='8' height='48' rx='4'/>
+<rect x='707' y='52' width='8' height='48' rx='4'/>
+<rect x='720' y='52' width='8' height='48' rx='4'/>
+<rect x='733' y='52' width='8' height='48' rx='4'/>
+<rect x='642' y='58' width='99' height='5' rx='2.5'/>
+<rect x='642' y='89' width='99' height='5' rx='2.5'/>
 </g>
 </g>
 <path class='pipe s' data-g='all' d='M216 560 V585 H267 V78 H520 V230'/>
-<path class='pipe s' data-g='heat' d='M534 244 H650 V350'/>
+<path class='pipe s' data-g='heat' d='M534 244 H666 V350'/>
 <path class='pipe s' data-g='dhw' d='M520 258 V350'/>
-<path class='pipe s' data-g='circ' d='M572 484 H584'/>
+<path class='pipe r' data-g='circ' d='M572 484 H592'/>
+<path class='pipe s' data-g='circ' d='M572 460 H628'/>
 <path class='pipe s' data-g='byp' d='M506 244 H484'/>
-<path class='pipe s' data-g='hc' d='M676 350 V100'/>
-<path class='pipe r' data-g='hc' d='M725 92 H754 V534 H728'/>
-<path class='pipe r' data-g='heat' d='M676 574 V588 H520'/>
+<path class='pipe s' data-g='hc' d='M692 350 V100'/>
+<path class='pipe r' data-g='hc' d='M741 92 H770 V534 H744'/>
+<path class='pipe r' data-g='heat' d='M692 574 V588 H520'/>
 <path class='pipe r' data-g='dhw' d='M520 574 V588'/>
 <path class='pipe r' data-g='heatdhw' d='M520 588 H449 V282'/>
 <path class='pipe r' data-g='byp' d='M449 259 V282'/>
 <path class='pipe r' data-g='all' d='M449 282 H281 V597 H196 V560'/>
+<path class='pipe p' data-g='power' d='M216 244 V338'/>
 <path class='fl' data-g='all' d='M216 560 V585 H267 V78 H520 V230'/>
-<path class='fl' data-g='heat' d='M534 244 H650 V350'/>
+<path class='fl' data-g='heat' d='M534 244 H666 V350'/>
 <path class='fl' data-g='dhw' d='M520 258 V350'/>
-<path class='fl' data-g='circ' d='M572 484 H584'/>
+<path class='fl rev' data-g='circ' d='M572 484 H592'/>
+<path class='fl' data-g='circ' d='M572 460 H628'/>
 <path class='fl' data-g='byp' d='M506 244 H484'/>
-<path class='fl' data-g='hc' d='M676 350 V100'/>
-<path class='fl' data-g='hc' d='M725 92 H754 V534 H728'/>
-<path class='fl' data-g='heat' d='M676 574 V588 H520'/>
+<path class='fl' data-g='hc' d='M692 350 V100'/>
+<path class='fl' data-g='hc' d='M741 92 H770 V534 H744'/>
+<path class='fl' data-g='heat' d='M692 574 V588 H520'/>
 <path class='fl' data-g='dhw' d='M520 574 V588'/>
 <path class='fl' data-g='heatdhw' d='M520 588 H449 V282'/>
 <path class='fl' data-g='byp' d='M449 259 V282'/>
 <path class='fl' data-g='all' d='M449 282 H281 V597 H196 V560'/>
+<path class='fl' data-g='power' d='M216 244 V338'/>
 <g class='tap' data-k='valve'>
 <circle class='hit' cx='520' cy='244' r='22'/>
 <circle class='valve' cx='520' cy='244' r='14' stroke-width='1.5'/>
@@ -159,18 +163,23 @@
 <path class='ptri' d='M411.0 282.0 L430.5 270.7 L430.5 293.3 Z'/>
 </g>
 <g class='pump tap' data-k='circuit_pump'>
-<circle class='hit' cx='676' cy='154' r='22'/>
-<circle class='valve' cx='676' cy='154' r='14' stroke-width='1.5'/>
-<path class='ptri' d='M676.0 141.0 L687.3 160.5 L664.7 160.5 Z'/>
+<circle class='hit' cx='692' cy='154' r='22'/>
+<circle class='valve' cx='692' cy='154' r='14' stroke-width='1.5'/>
+<path class='ptri' d='M692.0 141.0 L703.3 160.5 L680.7 160.5 Z'/>
 </g>
 <g class='pump tap' data-k='circulation_pump'>
-<circle class='hit' cx='598' cy='484' r='22'/>
-<circle class='valve' cx='598' cy='484' r='14' stroke-width='1.5'/>
-<path class='ptri' d='M611.0 484.0 L591.5 495.3 L591.5 472.7 Z'/>
+<circle class='hit' cx='606' cy='484' r='22'/>
+<circle class='valve' cx='606' cy='484' r='14' stroke-width='1.5'/>
+<path class='ptri' d='M593.0 484.0 L612.5 472.7 L612.5 495.3 Z'/>
 </g>
 <g class='heater tap' data-k='heater'>
 <circle class='hit' cx='449' cy='78' r='22'/>
 <circle class='valve' cx='449' cy='78' r='14' stroke-width='1.5'/>
 <path class='coil' d='M439 81 L442 81 C450 68 439 68 447 81 C455 68 444 68 452 81 C460 68 449 68 457 81 L459 81'/>
+</g>
+<g class='power-grid tap' data-k='current_power_consumption'>
+<circle class='hit' cx='216' cy='226' r='22'/>
+<circle class='valve' cx='216' cy='226' r='14' stroke-width='1.5'/>
+<path class='bolt' d='M219 216 L211 227 H217 L213 236 L223 223 H217 Z'/>
 </g>
 </svg>
