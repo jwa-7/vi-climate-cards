@@ -27,6 +27,9 @@ export class ViHydraulicCard extends ViCard {
   protected _apply(): void {
     const root = this._root as HTMLElement;
     const flowing = this._num("volumetric_flow") > 0;
+    const power = this._state("current_power_consumption");
+    const powerLive =
+      !!power && Number.isFinite(parseFloat(power.state)) && !["unavailable", "unknown"].includes(power.state);
     const valve = this._state("valve")?.state;
     const defrost = this._state("defrost")?.state === "on";
     const on = new Set<string>();
@@ -73,5 +76,6 @@ export class ViHydraulicCard extends ViCard {
     root.classList.toggle("defrost", defrost);
     root.classList.toggle("mixed", mixed);
     root.classList.toggle("on-comp", comp);
+    root.classList.toggle("power-live", powerLive);
   }
 }

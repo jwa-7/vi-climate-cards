@@ -57,7 +57,8 @@ svg{display:block;width:100%;height:auto}
 .tap:focus-visible{filter:drop-shadow(0 0 2px var(--focus)) drop-shadow(0 0 2px var(--focus)) drop-shadow(0 0 3px var(--focus))}
 .pipe{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke:var(--off);transition:stroke .3s var(--ease)}
 .pipe.on.s{stroke:var(--warm)}.pipe.on.r{stroke:var(--cold)}
-.pipe.p{stroke:var(--power)}
+.pipe.p{stroke:var(--off)}
+.power-live .pipe.p{stroke:var(--power)}
 .fl{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1 10;opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
 .fl.on{opacity:.9}
 /* Refrigerant state in the refrigerant card: gas as sparse fast dots, liquid
@@ -95,7 +96,7 @@ svg{display:block;width:100%;height:auto}
   .fl.on.liq{animation:vi-liq 2.4s linear infinite}
   .fl.on.mix{animation:vi-mix 1.6s linear infinite}
   .fl.on.rev{animation-direction:reverse}
-  .pipe.p{animation:vi-power-pulse 3s ease-in-out infinite}
+  .power-live .pipe.p{animation:vi-power-pulse 3s ease-in-out infinite}
   .run .air path{animation:vi-drift 2.4s ease-in-out infinite}
   .run .air path:nth-child(2){animation-delay:.4s}
   .run .air path:nth-child(3){animation-delay:.8s}
