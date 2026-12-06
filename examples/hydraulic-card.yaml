@@ -39,6 +39,7 @@ entities:
   # Required
   valve: sensor.e3_vitocal_16_4_3_wege_ventil_position
   volumetric_flow: sensor.e3_vitocal_16_volumenstrom
+  supply_pressure: sensor.e3_vitocal_16_supply_pressure
   # Optional (a badge or value is hidden when its entity is missing)
   primary_supply: sensor.e3_vitocal_16_vorlauf_primarkreis
   outside_temp: sensor.e3_vitocal_16_aussentemperatur

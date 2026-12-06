@@ -14,6 +14,12 @@ export const HYDRAULIC_SLOTS: Slot[] = [
     feature: "heating.valves.fourThreeWay.position",
   },
   { ...C.volumetric_flow, required: true },
+  {
+    key: "supply_pressure",
+    label: P.supply_pressure,
+    domain: "sensor",
+    translationKey: "supply_pressure",
+  },
   C.state,
   C.compressor,
   C.primary_supply,

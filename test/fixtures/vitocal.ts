@@ -13,6 +13,7 @@ type Row = [id: string, feature?: string, translationKey?: string];
 const vitocal: Row[] = [
   ["sensor.e3_vitocal_16_4_3_wege_ventil_position", "heating.valves.fourThreeWay.position"],
   ["sensor.e3_vitocal_16_volumenstrom", "heating.sensors.volumetricFlow.allengra"],
+  ["sensor.e3_vitocal_16_supply_pressure", undefined, "supply_pressure"],
   ["sensor.e3_vitocal_16_vorlauf_primarkreis", "heating.primaryCircuit.sensors.temperature.supply"],
   ["binary_sensor.e3_vitocal_16_verdichter_0", "heating.compressors.0.active"],
   ["sensor.e3_vitocal_16_lufter_0_drehzahl", "heating.primaryCircuit.fans.0.current", "fan_speed_numbered"],

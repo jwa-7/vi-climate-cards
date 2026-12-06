@@ -25,6 +25,14 @@
    "n": "Vorlauf"
   },
   {
+   "k": "supply_pressure",
+   "x": 46,
+   "y": 44.51,
+   "i": "",
+   "c": "",
+   "n": "Vorlaufdruck"
+  },
+  {
    "k": "volumetric_flow",
    "x": 46,
    "y": 51.335,
