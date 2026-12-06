@@ -120,7 +120,7 @@
 <path class='pipe s' data-g='heat' d='M198 432 H286 V488'/>
 <path class='pipe s' data-g='dhw' d='M184 446 V488'/>
 <path class='pipe r' data-g='circ' d='M132 589 H112'/>
-<path class='pipe s' data-g='circ' d='M132 565 H76'/>
+<path class='pipe s' data-g='circ_out' d='M132 565 H76'/>
 <path class='pipe s' data-g='byp' d='M170 432 H155'/>
 <path class='pipe s' data-g='hc' d='M312 488 V318'/>
 <path class='pipe r' data-g='hc' d='M355 310 H376 V616 H364'/>
@@ -133,7 +133,7 @@
 <path class='fl' data-g='heat' d='M198 432 H286 V488'/>
 <path class='fl' data-g='dhw' d='M184 446 V488'/>
 <path class='fl rev' data-g='circ' d='M132 589 H112'/>
-<path class='fl' data-g='circ' d='M132 565 H76'/>
+<path class='fl' data-g='circ_out' d='M132 565 H76'/>
 <path class='fl' data-g='byp' d='M170 432 H155'/>
 <path class='fl' data-g='hc' d='M312 488 V318'/>
 <path class='fl' data-g='hc' d='M355 310 H376 V616 H364'/>

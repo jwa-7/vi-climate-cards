@@ -50,14 +50,9 @@
 </g>
 </g>
 <g class='heater tap' data-k='fan_ring_heater'>
-<circle class='hit' cx='223' cy='104' r='22'/>
-<circle class='valve' cx='223' cy='104' r='14' stroke-width='1.5'/>
-<path class='coil' d='M213 107 L216 107 C224 94 213 94 221 107 C229 94 218 94 226 107 C234 94 223 94 231 107 L233 107'/>
-</g>
-<g class='heater tap' data-k='fan_ring_heater'>
-<circle class='hit' cx='293' cy='104' r='22'/>
-<circle class='valve' cx='293' cy='104' r='14' stroke-width='1.5'/>
-<path class='coil' d='M283 107 L286 107 C294 94 283 94 291 107 C299 94 288 94 296 107 C304 94 293 94 301 107 L303 107'/>
+<circle class='hit' cx='103' cy='104' r='22'/>
+<circle class='valve' cx='103' cy='104' r='14' stroke-width='1.5'/>
+<path class='coil' d='M93 107 L96 107 C104 94 93 94 101 107 C109 94 98 94 106 107 C114 94 103 94 111 107 L113 107'/>
 </g>
 <g class='tap' data-k='inverter_power'>
 <rect class='dev' x='104' y='538' width='124' height='74' rx='6'/>

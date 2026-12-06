@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:gzip": "npm run build && node scripts/gzip.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "biome check src scripts test",
     "test": "vitest run",

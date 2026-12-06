@@ -1,6 +1,14 @@
 {
  "badges": [
   {
+   "k": "current_power_consumption",
+   "x": 73,
+   "y": 23.739,
+   "i": "",
+   "c": "power narrow-power",
+   "n": "Leistungsaufnahme"
+  },
+  {
    "k": "return",
    "x": 16,
    "y": 30.861,
@@ -52,14 +60,14 @@
   {
    "k": "primary_supply",
    "x": 73,
-   "y": 13.947,
+   "y": 15.727,
    "n": "Lufteintrittstemperatur",
    "c": "sm st"
   },
   {
    "k": "noise_reduction",
    "x": 73,
-   "y": 16.024,
+   "y": 17.804,
    "n": "Geräuschreduzierung",
    "c": "sm st"
   },

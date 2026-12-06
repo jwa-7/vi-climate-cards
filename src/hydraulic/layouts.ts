@@ -90,7 +90,7 @@ function wide() {
   // title and unit.
   const ODU_TITLE_Y = ODU[1] - 36;
   const POWER_X = ODU[0] + ODU_W - 28;
-  const POWER_BADGE_X = POWER_X - 78;
+  const POWER_BADGE_X = POWER_X;
   const POWER_Y = ODU[1] - 112;
   // Circulation: an outlet on the right side of the DHW tank with the pump
   // in the gap between the tanks.
@@ -135,7 +135,7 @@ function wide() {
       ["s", "heat", `M${VX + VR} ${VY} H${BUF_IN} V${BUF[1]}`],
       ["s", "dhw", `M${VX} ${VY + VR} V${DHW[1]}`],
       ["r", "circ", `M${DHW[0] + TANK_W} ${CIRC_Y} H${CIRC_X - VR}`, true],
-      ["s", "circ", `M${DHW[0] + TANK_W} ${CIRC_Y - 24} H${BUF[0] - 12}`],
+      ["s", "circ_out", `M${DHW[0] + TANK_W} ${CIRC_Y - 24} H${BUF[0] - 12}`],
       ["s", "byp", `M${VX - VR} ${VY} H${RISER_X + div(DEFROST_W, 2)}`],
       ["s", "hc", `M${BCX} ${BUF[1]} V${RY0 + RADH}`],
       ["r", "hc", `M${RAD_R} ${RY0 + RADH - 8} H${HCR_X} V${FLOOR - 40} H${BUF[0] + TANK_W}`],
@@ -272,7 +272,7 @@ function narrow() {
       ["s", "heat", `M${VX + VR} ${VY} H${BUF_IN} V${BUF[1]}`],
       ["s", "dhw", `M${VX} ${VY + VR} V${DHW[1]}`],
       ["r", "circ", `M${DHW[0]} ${CIRC_Y} H${CIRC_X + VR}`, true],
-      ["s", "circ", `M${DHW[0]} ${CIRC_Y - 24} H${RX + 12}`],
+      ["s", "circ_out", `M${DHW[0]} ${CIRC_Y - 24} H${RX + 12}`],
       ["s", "byp", `M${VX - VR} ${VY} H${DFB_R}`],
       ["s", "hc", `M${CX} ${BUF[1]} V${RY0 + RADH_N}`],
       ["r", "hc", `M${RAD_R} ${RY0 + RADH_N - 8} H${HCR_X} V${FLOOR - 32} H${BUF[0] + TANK_W}`],
@@ -297,6 +297,7 @@ function narrow() {
     ["dl", SX, CIRC_Y, D.circulation],
   ];
   const badges: BadgeSpec[] = [
+    ["current_power_consumption", COL_X, ODU[1] + 144, "", "power narrow-power", D.powerConsumption],
     ["return", RX, SEC_Y, "", "", D.return],
     ["secondary_supply", SX, SEC_Y, "", "", D.supply],
     ["volumetric_flow", SX, FLOW_Y, "", "", D.flow],
@@ -307,8 +308,8 @@ function narrow() {
     // Under the title, name above value: the column beside the outdoor unit
     // is too narrow for "Geräuschreduzierung Leicht reduziert".
     ["outside_temp", COL_X, ODU[1] + 58, D.outsideTemperature, "sm st"],
-    ["primary_supply", COL_X, ODU[1] + 78, D.primaryCircuit, "sm st"],
-    ["noise_reduction", COL_X, ODU[1] + 92, D.noiseReduction, "sm st"],
+    ["primary_supply", COL_X, ODU[1] + 90, D.primaryCircuit, "sm st"],
+    ["noise_reduction", COL_X, ODU[1] + 104, D.noiseReduction, "sm st"],
     ["dhw", SX, TANK_VALUE_Y, D.hotWater, "big"],
     ["buffer", CX, TANK_VALUE_Y, D.buffer, "big"],
   ];
