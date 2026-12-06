@@ -1,5 +1,5 @@
-import { gzipSync } from "node:zlib";
 import { readFileSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
 
 const source = "dist/vi-climate-cards.js";
 const target = `${source}.gz`;
