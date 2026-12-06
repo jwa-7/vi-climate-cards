@@ -45,6 +45,7 @@ export class ViHydraulicCard extends ViCard {
       else if (mixed) for (const g of ["heat", "heatdhw", "byp"]) on.add(g);
     }
     if (this._state("circuit_pump")?.state === "on") on.add("hc");
+    on.add("circ_out");
     if (this._state("circulation_pump")?.state === "on") on.add("circ");
     for (const p of this._pipes) p.classList.toggle("on", on.has(p.dataset.g as string));
     for (const p of this._ptrs) p.style.transform = `rotate(${angle}deg)`;

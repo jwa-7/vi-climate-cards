@@ -38,6 +38,12 @@ export const COMMON_SLOTS: Record<string, Slot> = {
     domain: "sensor",
     feature: "heating.primaryCircuit.sensors.temperature.supply",
   },
+  outside_temp: {
+    key: "outside_temp",
+    label: P.outside_temp,
+    domain: "sensor",
+    feature: "heating.sensors.temperature.outside",
+  },
   secondary_supply: {
     key: "secondary_supply",
     label: P.secondary_supply,

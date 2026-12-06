@@ -24,6 +24,7 @@ import {
   lawn,
   outdoor,
   pipes,
+  powerGrid,
   pump,
   radiator,
   sky,
@@ -64,7 +65,9 @@ function wide() {
   const FLOOR = TANK_Y + TANK_H;
   const DEPTH = 34; // ground band below the floor line
   const DHW = [VX - div(TANK_W, 2), TANK_Y, TANK_W, TANK_H] as const;
-  const BUF = [624, TANK_Y, TANK_W, TANK_H] as const;
+  const RIGHT_SHIFT = 16;
+  const BUF_X = 624;
+  const BUF = [BUF_X + RIGHT_SHIFT, TANK_Y, TANK_W, TANK_H] as const;
   const BCX = BUF[0] + div(TANK_W, 2);
   const BUF_IN = BUF[0] + div(TANK_W, 4); // generator supply enters the buffer top here
   const TANK_VALUE_Y = TANK_Y + roundEven(TANK_H * 0.32);
@@ -86,10 +89,13 @@ function wide() {
   // Title above the unit with the noise reduction as a caption between
   // title and unit.
   const ODU_TITLE_Y = ODU[1] - 36;
+  const POWER_X = ODU[0] + ODU_W - 28;
+  const POWER_BADGE_X = POWER_X;
+  const POWER_Y = ODU[1] - 112;
   // Circulation: an outlet on the right side of the DHW tank with the pump
   // in the gap between the tanks.
   const CIRC_Y = TANK_VALUE_Y + 62;
-  const CIRC_X = div(DHW[0] + TANK_W + BUF[0], 2);
+  const CIRC_X = div(DHW[0] + TANK_W + BUF_X, 2) + 8;
   const ODU_B = ODU[1] + ODU_H;
   // The return leaves the unit further left and runs deeper, the supply runs
   // on the outer side of the wall: the two never cross.
@@ -128,7 +134,8 @@ function wide() {
       ["s", "all", `M${SUP_OX} ${ODU_B} V${SUP_GY} H${SUP_WX} V${SUP_Y} H${VX} V${VY - VR}`],
       ["s", "heat", `M${VX + VR} ${VY} H${BUF_IN} V${BUF[1]}`],
       ["s", "dhw", `M${VX} ${VY + VR} V${DHW[1]}`],
-      ["s", "circ", `M${DHW[0] + TANK_W} ${CIRC_Y} H${CIRC_X - VR}`],
+      ["r", "circ", `M${DHW[0] + TANK_W} ${CIRC_Y} H${CIRC_X - VR}`, true],
+      ["s", "circ_out", `M${DHW[0] + TANK_W} ${CIRC_Y - 24} H${BUF[0] - 12}`],
       ["s", "byp", `M${VX - VR} ${VY} H${RISER_X + div(DEFROST_W, 2)}`],
       ["s", "hc", `M${BCX} ${BUF[1]} V${RY0 + RADH}`],
       ["r", "hc", `M${RAD_R} ${RY0 + RADH - 8} H${HCR_X} V${FLOOR - 40} H${BUF[0] + TANK_W}`],
@@ -137,16 +144,18 @@ function wide() {
       ["r", "heatdhw", `M${VX} ${MAN_Y} H${RISER_X} V${RET_Y}`],
       ["r", "byp", `M${RISER_X} ${VY + div(DEFROST_H, 2)} V${RET_Y}`],
       ["r", "all", `M${RISER_X} ${RET_Y} H${RET_WX} V${RET_GY} H${RET_OX} V${ODU_B}`],
+      ["p", "power", `M${POWER_X} ${POWER_Y + 18} V${ODU[1]}`],
     ]),
     valve(VX, VY),
     pump(IPX, RET_Y, "internal_pump", [-1, 0]),
     pump(BCX, PUMP_Y, "circuit_pump", [0, -1]),
-    pump(CIRC_X, CIRC_Y, "circulation_pump", [1, 0]),
+    pump(CIRC_X, CIRC_Y, "circulation_pump", [-1, 0]),
     heater(RISER_X, SUP_Y, "heater"),
+    powerGrid(POWER_X, POWER_Y, "current_power_consumption"),
   ];
   const labels: LabelSpec[] = [
     ["cap", OCX, TITLE_Y, D.outdoorAir],
-    ["title", OCX, ODU_TITLE_Y, D.outdoorUnit],
+    ["title", OCX - 72, ODU_TITLE_Y, D.outdoorUnit],
     ["cap", SEC_X, TITLE_Y, D.secondaryCircuit],
     ["title", IDU[0] + div(IDU[2], 2), TITLE_Y, D.indoorUnit],
     ["cap", BCX, TITLE_Y, D.heatingCircuit],
@@ -158,12 +167,14 @@ function wide() {
   const badges: BadgeSpec[] = [
     ["secondary_supply", SEC_X, SUP_Y, "", "", D.supply],
     ["return", SEC_X, RET_Y, "", "", D.return],
+    ["current_power_consumption", POWER_BADGE_X, POWER_Y, "", "power", D.powerConsumption],
     ["volumetric_flow", VX, FLOW_Y, "", "", D.flow],
     ["generator_supply", VX, GEN_Y, "", "", D.generatorSupply],
     ["circuit_supply", BCX, GEN_Y, "", "", D.supply],
   ];
   const values: ValueSpec[] = [
-    ["primary_supply", OCX, TITLE_Y + 20, D.primaryCircuit, "sm"], // under Außenluft
+    ["outside_temp", OCX, TITLE_Y + 20, D.outsideTemperature, "sm"],
+    ["primary_supply", OCX, TITLE_Y + 38, D.primaryCircuit, "sm"], // under Außenluft
     ["noise_reduction", OCX, ODU[1] - 16, D.noiseReduction, "sm"],
     ["dhw", VX, TANK_VALUE_Y, D.hotWater, "big"],
     ["buffer", BCX, TANK_VALUE_Y, D.buffer, "big"],
@@ -260,7 +271,8 @@ function narrow() {
       ["s", "all", `M${SX} ${ODU_B} V${VY - VR}`],
       ["s", "heat", `M${VX + VR} ${VY} H${BUF_IN} V${BUF[1]}`],
       ["s", "dhw", `M${VX} ${VY + VR} V${DHW[1]}`],
-      ["s", "circ", `M${DHW[0]} ${CIRC_Y} H${CIRC_X + VR}`],
+      ["r", "circ", `M${DHW[0]} ${CIRC_Y} H${CIRC_X + VR}`, true],
+      ["s", "circ_out", `M${DHW[0]} ${CIRC_Y - 24} H${RX + 12}`],
       ["s", "byp", `M${VX - VR} ${VY} H${DFB_R}`],
       ["s", "hc", `M${CX} ${BUF[1]} V${RY0 + RADH_N}`],
       ["r", "hc", `M${RAD_R} ${RY0 + RADH_N - 8} H${HCR_X} V${FLOOR - 32} H${BUF[0] + TANK_W}`],
@@ -273,7 +285,7 @@ function narrow() {
     valve(VX, VY),
     pump(RX, PUMP_Y, "internal_pump", [0, -1]),
     pump(CX, PUMP_Y, "circuit_pump", [0, -1]),
-    pump(CIRC_X, CIRC_Y, "circulation_pump", [-1, 0]),
+    pump(CIRC_X, CIRC_Y, "circulation_pump", [1, 0]),
     heater(SX, HEAT_Y, "heater"),
   ];
   const labels: LabelSpec[] = [
@@ -285,6 +297,7 @@ function narrow() {
     ["dl", SX, CIRC_Y, D.circulation],
   ];
   const badges: BadgeSpec[] = [
+    ["current_power_consumption", COL_X, ODU[1] + 144, "", "power narrow-power", D.powerConsumption],
     ["return", RX, SEC_Y, "", "", D.return],
     ["secondary_supply", SX, SEC_Y, "", "", D.supply],
     ["volumetric_flow", SX, FLOW_Y, "", "", D.flow],
@@ -294,8 +307,9 @@ function narrow() {
   const values: ValueSpec[] = [
     // Under the title, name above value: the column beside the outdoor unit
     // is too narrow for "Geräuschreduzierung Leicht reduziert".
-    ["primary_supply", COL_X, ODU[1] + 58, D.primaryCircuit, "sm st"],
-    ["noise_reduction", COL_X, ODU[1] + 92, D.noiseReduction, "sm st"],
+    ["outside_temp", COL_X, ODU[1] + 58, D.outsideTemperature, "sm st"],
+    ["primary_supply", COL_X, ODU[1] + 90, D.primaryCircuit, "sm st"],
+    ["noise_reduction", COL_X, ODU[1] + 104, D.noiseReduction, "sm st"],
     ["dhw", SX, TANK_VALUE_Y, D.hotWater, "big"],
     ["buffer", CX, TANK_VALUE_Y, D.buffer, "big"],
   ];

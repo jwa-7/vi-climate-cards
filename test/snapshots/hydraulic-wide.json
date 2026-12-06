@@ -17,6 +17,14 @@
    "n": "Rücklauf"
   },
   {
+   "k": "current_power_consumption",
+   "x": 27.342,
+   "y": 36.688,
+   "i": "",
+   "c": "power",
+   "n": "Leistungsaufnahme"
+  },
+  {
    "k": "volumetric_flow",
    "x": 65.823,
    "y": 25,
@@ -34,7 +42,7 @@
   },
   {
    "k": "circuit_supply",
-   "x": 85.57,
+   "x": 87.595,
    "y": 32.468,
    "i": "",
    "c": "",
@@ -43,10 +51,17 @@
  ],
  "values": [
   {
-   "k": "primary_supply",
+   "k": "outside_temp",
    "x": 18.228,
    "y": 8.766,
-   "n": "Primärkreis",
+   "n": "Außentemperatur",
+   "c": "sm"
+  },
+  {
+   "k": "primary_supply",
+   "x": 18.228,
+   "y": 11.688,
+   "n": "Lufteintrittstemperatur",
    "c": "sm"
   },
   {
@@ -65,7 +80,7 @@
   },
   {
    "k": "buffer",
-   "x": 85.57,
+   "x": 87.595,
    "y": 68.506,
    "n": "Puffer",
    "c": "big"

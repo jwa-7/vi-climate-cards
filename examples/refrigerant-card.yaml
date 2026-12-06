@@ -32,6 +32,7 @@ entities:
   evaporator_liquid: sensor.e3_vitocal_16_verdampfer_0_flussigkeitstemperatur
   superheat: sensor.e3_vitocal_16_verdampfer_0_uberhitzung
   base_heater: binary_sensor.e3_vitocal_16_verdampfer_0_basisheizung
+  fan_ring_heater: binary_sensor.e3_vitocal_16_heizer_lufterring
   suction_temp: sensor.e3_vitocal_16_verdichter_0_einlasstemperatur
   suction_pressure: sensor.e3_vitocal_16_verdichter_0_einlassdruck
   compressor_speed: sensor.e3_vitocal_16_verdichter_0_drehzahl  # big value, opened by tapping the compressor

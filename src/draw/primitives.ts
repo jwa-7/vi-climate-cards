@@ -176,6 +176,15 @@ export function heater(x: number, y: number, key: string): string {
   );
 }
 
+/** Power-grid input icon: a lightning mark in the same circular control style. */
+export function powerGrid(x: number, y: number, key: string): string {
+  return (
+    `<g class='power-grid tap' data-k='${key}'><circle class='hit' cx='${x}' cy='${y}' r='22'/>` +
+    `<circle class='valve' cx='${x}' cy='${y}' r='${VR}' stroke-width='1.5'/>` +
+    `<path class='bolt' d='M${x + 3} ${y - 10} L${x - 5} ${y + 1} H${x + 1} L${x - 3} ${y + 10} L${x + 7} ${y - 3} H${x + 1} Z'/></g>`
+  );
+}
+
 /** Faint outdoor air behind the outdoor unit, fading out towards the top. */
 export function sky(p: string, defs: Defs, x: number, y: number, w: number, h: number): string {
   defs.push(
@@ -202,13 +211,13 @@ export function lawn(p: string, defs: Defs, x0: number, x1: number, y: number): 
   );
 }
 
-/** A pipe: side ("s" supply, "r" return), group (switched on together), path. */
-export type Pipe = [side: string, group: string, d: string];
+/** A pipe: side ("s" supply, "r" return, "p" power), group, path, and optional reverse flow. */
+export type Pipe = [side: string, group: string, d: string, reverse?: boolean];
 
 /** Each path is drawn twice: a .pipe stroke and a .fl flow-dot overlay. */
 export const pipes = (items: Pipe[]): string =>
   items.map(([r, gr, d]) => `<path class='pipe ${r}' data-g='${gr}' d='${d}'/>`).join("") +
-  items.map(([, gr, d]) => `<path class='fl' data-g='${gr}' d='${d}'/>`).join("");
+  items.map(([, gr, d, reverse]) => `<path class='fl${reverse ? " rev" : ""}' data-g='${gr}' d='${d}'/>`).join("");
 
 // Refrigerant circuit parts -----------------------------------------------------
 

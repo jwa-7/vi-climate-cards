@@ -94,8 +94,8 @@
    "k": "primary_supply",
    "x": 8.792,
    "y": 48.901,
-   "n": "Primärkreis",
-   "c": "sm"
+   "n": "Lufteintrittstemperatur",
+   "c": "sm lrot"
   },
   {
    "k": "inverter_power",

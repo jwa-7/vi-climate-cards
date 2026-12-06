@@ -41,6 +41,8 @@ entities:
   volumetric_flow: sensor.e3_vitocal_16_volumenstrom
   # Optional (a badge or value is hidden when its entity is missing)
   primary_supply: sensor.e3_vitocal_16_vorlauf_primarkreis
+  outside_temp: sensor.e3_vitocal_16_aussentemperatur
+  current_power_consumption: sensor.e3_vitocal_16_current_power_consumption
   compressor: binary_sensor.e3_vitocal_16_verdichter_0
   fan: sensor.e3_vitocal_16_lufter_0_drehzahl
   fan_2: sensor.e3_vitocal_16_lufter_1_drehzahl

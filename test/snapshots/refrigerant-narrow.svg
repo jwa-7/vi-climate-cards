@@ -49,6 +49,11 @@
 </g>
 </g>
 </g>
+<g class='heater tap' data-k='fan_ring_heater'>
+<circle class='hit' cx='103' cy='104' r='22'/>
+<circle class='valve' cx='103' cy='104' r='14' stroke-width='1.5'/>
+<path class='coil' d='M93 107 L96 107 C104 94 93 94 101 107 C109 94 98 94 106 107 C114 94 103 94 111 107 L113 107'/>
+</g>
 <g class='tap' data-k='inverter_power'>
 <rect class='dev' x='104' y='538' width='124' height='74' rx='6'/>
 <g clip-path='url(#vi-rfn-c-inv)'>
