@@ -501,9 +501,9 @@ export abstract class ViCard extends HTMLElement {
     // The drawing is a group of controls, not one picture, so screen readers
     // reach the parts inside it.
     for (const svg of root.querySelectorAll(".lay > .sc > svg")) svg.setAttribute("role", "group");
-    // Badges, small readings, and tappable devices are buttons: tap, hold,
+    // Badges, tappable readings, and tappable devices are buttons: tap, hold,
     // Enter, and Space run the configured action with the part's entity.
-    this._buttons = [...root.querySelectorAll<HTMLElement | SVGElement>(".bd, .vv.sm, .tap")];
+    this._buttons = [...root.querySelectorAll<HTMLElement | SVGElement>(".bd, .vv.sm, .vv.tap-value, .tap")];
     for (const el of this._buttons) {
       el.setAttribute("role", "button");
       el.setAttribute("tabindex", "0");

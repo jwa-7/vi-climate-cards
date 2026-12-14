@@ -169,4 +169,9 @@
 <circle class='valve' cx='184' cy='260' r='14' stroke-width='1.5'/>
 <path class='coil' d='M174 263 L177 263 C185 250 174 250 182 263 C190 250 179 250 187 263 C195 250 184 250 192 263 L194 263'/>
 </g>
+<g class='power-grid tap' data-k='current_power_consumption'>
+<circle class='hit' cx='48' cy='24' r='22'/>
+<circle class='valve' cx='48' cy='24' r='14' stroke-width='1.5'/>
+<path class='bolt' d='M51 14 L43 25 H49 L45 34 L55 21 H49 Z'/>
+</g>
 </svg>

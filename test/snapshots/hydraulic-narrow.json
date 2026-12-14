@@ -1,14 +1,6 @@
 {
  "badges": [
   {
-   "k": "current_power_consumption",
-   "x": 73,
-   "y": 23.739,
-   "i": "",
-   "c": "power narrow-power",
-   "n": "Leistungsaufnahme"
-  },
-  {
    "k": "return",
    "x": 16,
    "y": 30.861,
@@ -75,7 +67,7 @@
   {
    "k": "noise_reduction",
    "x": 73,
-   "y": 17.804,
+   "y": 20.178,
    "n": "Geräuschreduzierung",
    "c": "sm st"
   },
@@ -84,7 +76,7 @@
    "x": 46,
    "y": 79.97,
    "n": "Warmwasser",
-   "c": "big"
+   "c": "big tap-value"
   },
   {
    "k": "buffer",
