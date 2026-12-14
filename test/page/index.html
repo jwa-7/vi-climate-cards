@@ -40,10 +40,10 @@ Object.assign(states,{
  'sensor.evl':S(3.2,'°C'),'sensor.sh':S(2.2,'K'),'sensor.suct':S(18.9,'°C'),'sensor.sucp':S(4.89,'bar'),
  'sensor.hot':S(56.5,'°C'),'sensor.oil':S(53,'°C'),'sensor.mot':S(21.8,'°C'),
  'sensor.cond':S(30.9,'°C'),'sensor.eco':S(21,'°C'),'sensor.out':S(9.2,'°C'),'sensor.v1':S(run?99:0,'%'),'sensor.v2':S(run?14:0,'%'),'sensor.invp':S(run?1240:0,'W'),'sensor.invc':S(run?5.6:0,'A'),'sensor.invt':S(38,'°C'),
- 'binary_sensor.circ':S('on'),'binary_sensor.crank':S(m==='idle'?'on':'off'),'binary_sensor.base':S(m==='byp'?'on':'off'),'binary_sensor.fanring':S(m!=='idle'?'on':'off')});
+ 'binary_sensor.circ':S('on'),'binary_sensor.crank':S(m==='idle'?'on':'off'),'binary_sensor.base':S(m==='byp'?'on':'off')});
 const card=document.createElement(rf?'vi-refrigerant-card':'vi-hydraulic-card');
 if(rf) card.setConfig({entities:{primary_supply:'sensor.pri',fan_1:'sensor.lf1',fan_2:'sensor.lf2',
- evaporator_liquid:'sensor.evl',superheat:'sensor.sh',suction_temp:'sensor.suct',suction_pressure:'sensor.sucp',fan_ring_heater:'binary_sensor.fanring',
+ evaporator_liquid:'sensor.evl',superheat:'sensor.sh',suction_temp:'sensor.suct',suction_pressure:'sensor.sucp',
  hot_gas:'sensor.hot',compressor_speed:'sensor.comp',compressor:'binary_sensor.comp',oil_temp:'sensor.oil',motor_temp:'sensor.mot',
  crankcase_heater:'binary_sensor.crank',base_heater:'binary_sensor.base',condenser_liquid:'sensor.cond',economizer_liquid:'sensor.eco',
  secondary_supply:'sensor.sec',return:'sensor.ret',volumetric_flow:'sensor.flow',defrost:'binary_sensor.defrost',outside_temp:'sensor.out',valve_1:'sensor.v1',valve_2:'sensor.v2',inverter_power:'sensor.invp',inverter_current:'sensor.invc',inverter_temp:'sensor.invt',internal_pump:'sensor.ipump'}});
