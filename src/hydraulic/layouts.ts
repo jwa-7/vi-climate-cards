@@ -177,7 +177,7 @@ function wide() {
     ["outside_temp", OCX, TITLE_Y + 20, D.outsideTemperature, "sm"],
     ["primary_supply", OCX, TITLE_Y + 38, D.primaryCircuit, "sm"], // under Außenluft
     ["noise_reduction", OCX, ODU[1] - 16, D.noiseReduction, "sm"],
-    ["dhw", VX, TANK_VALUE_Y, D.hotWater, "big"],
+    ["dhw", VX, TANK_VALUE_Y, D.hotWater, "big tap-value"],
     ["buffer", BCX, TANK_VALUE_Y, D.buffer, "big"],
   ];
   return layout({ name: "wide", w: W, h: H, defs, body, labels, badges, values, vx: VX, vy: VY, umin: 0.9 });
@@ -288,6 +288,7 @@ function narrow() {
     pump(CX, PUMP_Y, "circuit_pump", [0, -1]),
     pump(CIRC_X, CIRC_Y, "circulation_pump", [1, 0]),
     heater(SX, HEAT_Y, "heater"),
+    powerGrid(ODU[0] + 8, ODU[1] + 8, "current_power_consumption"),
   ];
   const labels: LabelSpec[] = [
     ["title", COL_X, ODU[1] + 29, D.outdoorUnit],
@@ -298,7 +299,6 @@ function narrow() {
     ["dl", SX, CIRC_Y, D.circulation],
   ];
   const badges: BadgeSpec[] = [
-    ["current_power_consumption", COL_X, ODU[1] + 144, "", "power narrow-power", D.powerConsumption],
     ["return", RX, SEC_Y, "", "", D.return],
     ["secondary_supply", SX, SEC_Y, "", "", D.supply],
     ["supply_pressure", SX, FLOW_Y - 46, "", "", D.supplyPressure],
@@ -311,8 +311,8 @@ function narrow() {
     // is too narrow for "Geräuschreduzierung Leicht reduziert".
     ["outside_temp", COL_X, ODU[1] + 58, D.outsideTemperature, "sm st"],
     ["primary_supply", COL_X, ODU[1] + 90, D.primaryCircuit, "sm st"],
-    ["noise_reduction", COL_X, ODU[1] + 104, D.noiseReduction, "sm st"],
-    ["dhw", SX, TANK_VALUE_Y, D.hotWater, "big"],
+    ["noise_reduction", COL_X, ODU_B - 12, D.noiseReduction, "sm st"],
+    ["dhw", SX, TANK_VALUE_Y, D.hotWater, "big tap-value"],
     ["buffer", CX, TANK_VALUE_Y, D.buffer, "big"],
   ];
   return layout({ name: "narrow", w: W, h: H, defs, body, labels, badges, values, vx: VX, vy: VY });
