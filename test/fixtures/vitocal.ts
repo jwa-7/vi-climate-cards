@@ -27,7 +27,6 @@ const vitocal: Row[] = [
   ["binary_sensor.keller_warmepumpe_warmwasserbereitung_aktiv", "device.messages.status.raw", "dhw_heating"],
   ["sensor.keller_warmepumpe_noise_reduction_operating_programs_active", "heating.noise.reduction.operating.programs.active"],
   ["binary_sensor.e3_vitocal_16_abtauvorgang", "heating.outdoor.defrosting.active"],
-  ["binary_sensor.e3_vitocal_16_heizer_lufterring", "heating.heater.fanRing.active"],
   ["sensor.e3_vitocal_16_vorlauf_heizkreis_0", "heating.circuits.0.sensors.temperature.supply"],
   ["binary_sensor.e3_vitocal_16_heizkreispumpe_heizkreis_0", "heating.circuits.0.circulation.pump.status"],
   ["sensor.e3_vitocal_16_pufferspeichertemperatur", "heating.bufferCylinder.sensors.temperature.main"],

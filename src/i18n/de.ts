@@ -75,7 +75,6 @@ export const de = {
     evaporator_liquid: "Flüssiggas Verdampfer",
     superheat: "Überhitzung",
     base_heater: "Basisheizung",
-    fan_ring_heater: "Lüfterringheizung",
     suction_temp: "Sauggas",
     suction_pressure: "Niederdruck",
     compressor_speed: "Verdichter Drehzahl",

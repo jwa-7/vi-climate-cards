@@ -112,8 +112,6 @@ function wide() {
     coil("rf", defs, ...COIL),
     fanbox(CCX, FAN1_Y, "fan_1", 72),
     fanbox(CCX, FAN2_Y, "fan_2", 72),
-    heater(CCX + 58, FAN1_Y + 4, "fan_ring_heater"),
-    heater(CCX + 58, FAN2_Y + 4, "fan_ring_heater"),
     tap("inverter_power", box("rf", defs, "inv", ...INV)),
     wireDown(IX, INV[1] + INV[3], COMP[0], ROW1), // out at the bottom, into the compressor side
     box("rf", defs, "cond", ...COND),
@@ -258,9 +256,8 @@ function narrow() {
     `<rect class='devd plinth' x='${ox + 10}' y='${oy + oh - 4}' width='${ow - 20}' height='${PLINTH + 4}' rx='2'/>`,
     `<rect class='devd' x='${ox}' y='${oy}' width='${ow}' height='${oh}' rx='14'/>`,
     `<rect class='cab' x='${ox + 8}' y='${oy + 8}' width='${ow - 16}' height='${oh - 16}' rx='8'/>`,
-    fanbox(165, FAN_Y, "fan_1"),
-    fanbox(235, FAN_Y, "fan_2"),
-    heater(103, FAN_Y + 4, "fan_ring_heater"),
+    fanbox(125, FAN_Y, "fan_1"),
+    fanbox(195, FAN_Y, "fan_2"),
     tap("inverter_power", box("rfn", defs, "inv", ...INV)),
     wire(INV[0] + INV[2], COMP[0], INV[1] + div(INV[3], 2)),
     coil("rfn", defs, ...COIL),
@@ -309,7 +306,7 @@ function narrow() {
   ];
   const values: ValueSpec[] = [
     // Beside the fans, off the title row; two lines to fit the narrow space.
-    ["primary_supply", div(265 + ox + ow - 8, 2), FAN_Y, D.primaryCircuit, "sm st"],
+    ["primary_supply", div(265 + ox + ow - 8, 2) - 16, FAN_Y, D.primaryCircuit, "sm st"],
     ["inverter_power", INV[0] + div(INV[2], 2), INV[1] + div(INV[3], 2), D.inverter, "big"],
     ["compressor_speed", RX, CROW1, D.compressor, "big dk"],
     ["oil_temp", RX, CROW2, D.oil, "sm dk"],
